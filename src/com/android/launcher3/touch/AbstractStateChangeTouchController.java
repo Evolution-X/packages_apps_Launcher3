@@ -294,7 +294,9 @@ public abstract class AbstractStateChangeTouchController
     public void onDragEnd(float velocity) {
         if (mCurrentAnimation == null) {
             // Unlikely, but we may have been canceled just before onDragEnd(). We assume whoever
-            // canceled us will handle a new state transition to clean up.
+            // canceled us will handle a new state transition to clean up. Nothing will settle the
+            // detector though, so finish it here or it keeps intercepting touches.
+            mDetector.finishedScrolling();
             return;
         }
 

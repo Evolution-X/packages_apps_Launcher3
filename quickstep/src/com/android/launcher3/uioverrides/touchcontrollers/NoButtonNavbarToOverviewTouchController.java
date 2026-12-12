@@ -210,9 +210,10 @@ public class NoButtonNavbarToOverviewTouchController extends PortraitStatesTouch
         mMotionPauseDetector.clear();
         mIsTrackpadSwipe = false;
         mNormalToHintOverviewScrimAnimator = null;
-        if (mLauncher.isInState(OVERVIEW)) {
+        if (mStartedOverview || mLauncher.isInState(OVERVIEW)) {
             // Normally we would cleanup the state based on mCurrentAnimation, but since we stop
-            // using that when we pause to go to Overview, we need to clean up ourselves.
+            // using that when we pause to go to Overview, we need to clean up ourselves. Do it
+            // even if the Overview transition got replaced, or the detector stays settling.
             clearState();
         }
     }
@@ -251,6 +252,8 @@ public class NoButtonNavbarToOverviewTouchController extends PortraitStatesTouch
 
         mCurrentAnimation.getTarget().removeListener(mClearStateOnCancelListener);
         mCurrentAnimation.dispatchOnCancel();
+        // The controller is dead now; a later touch must not resume it.
+        mCurrentAnimation = null;
         mStartedOverview = true;
         VibratorWrapper.INSTANCE.get(mLauncher).vibrate(OVERVIEW_HAPTIC);
     }
