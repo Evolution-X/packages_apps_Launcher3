@@ -18,6 +18,7 @@ package com.android.quickstep.sysuiconnection
 import android.app.contextualsearch.ContextualSearchConfig
 import android.content.Context
 import android.graphics.Region
+import android.graphics.Rect
 import android.os.Bundle
 import android.os.IRemoteCallback
 import android.os.RemoteException
@@ -82,6 +83,13 @@ internal constructor(
     init {
         cleanupTasks.addTask(uiExecutor, quickstepKeyGestureEventsHandler::onDestroy)
         cleanupTasks.addTask(uiExecutor) { state = null }
+    }
+
+    override fun onIslandTargetChanged(
+        p0: Array<out String?>?,
+        p1: Rect?,
+        p2: Int
+    ) {
     }
 
     @BinderThread
